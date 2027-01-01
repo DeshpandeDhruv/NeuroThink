@@ -30,7 +30,7 @@ export function PromotionPicker({ playerColor, onChoose, onCancel }: PromotionPi
       onCancel={onCancel}
       onClick={(event) => event.target === event.currentTarget && onCancel()}
       aria-label="Choose a piece for your pawn"
-      className="m-auto rounded-lg bg-board-light backdrop:bg-canvas/60"
+      className="m-auto rounded-2xl bg-board-light backdrop:bg-canvas/60"
     >
       <div className="flex gap-1 p-2">
         {promotionChoices.map(({ symbol, name }) => (
@@ -39,7 +39,7 @@ export function PromotionPicker({ playerColor, onChoose, onCancel }: PromotionPi
             type="button"
             aria-label={name}
             onClick={() => onChoose(symbol)}
-            className="size-16 rounded-md hover:bg-accent"
+            className="size-16 rounded-xl hover:bg-accent"
           >
             {boardTheme.pieces?.[`${piecePrefix}${symbol.toUpperCase()}`]?.()}
           </button>

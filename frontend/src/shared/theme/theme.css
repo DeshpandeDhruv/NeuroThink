@@ -1,0 +1,23 @@
+@import 'tailwindcss';
+
+@theme static {
+  --font-sans: 'Schibsted Grotesk Variable', system-ui, sans-serif;
+  --color-canvas: #211a14;
+  --color-surface: #2f261e;
+  --color-line: #66533f;
+  --color-ink: #f3eadc;
+  --color-ink-muted: #c4b29b;
+  --color-accent: #e9c46a;
+  --color-accent-hover: #f2d589;
+  --color-accent-edge: #a9843a;
+  --color-accent-ink: #211a14;
+  --color-warning: #ff9f85;
+  --color-board-light: #ecdab9;
+  --color-board-dark: #a87950;
+  --color-board-deep: #70492d;
+  --color-piece-white: #fffaf0;
+  --color-piece-black: #231a14;
+  --color-highlight: #e9c46a;
+  --color-queued-move: #7fa3b8;
+  --color-check: #e0401f;
+}

@@ -1,5 +1,5 @@
 import '@fontsource-variable/schibsted-grotesk'
-import '@/shared/styles/theme.css'
+import '@/shared/theme/theme.css'
 import { useState, type ReactNode } from 'react'
 import { Links, Meta, Outlet, Scripts, ScrollRestoration } from 'react-router'
 import { AuthProvider } from '@/features/auth/AuthProvider'
@@ -15,10 +15,9 @@ const bodyClassName = [
 export const meta = () => [
   { title: 'NeuroThink' },
   { name: 'description', content: 'Play chess against NeuroThink, a bot based on DeepMind’s AlphaZero paper.' },
-  { name: 'theme-color', content: '#14211e' },
 ]
 
-export const links = () => [{ rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' }]
+export const links = () => [{ rel: 'icon', type: 'image/png', href: '/favicon.png' }]
 
 export function Layout({ children }: { children: ReactNode }) {
   return (

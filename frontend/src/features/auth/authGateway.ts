@@ -10,3 +10,5 @@ export type AuthGateway = {
   logIn: (credentials: Credentials) => Promise<AuthOutcome>
   logOut: () => Promise<void>
 }
+
+export const getDisplayName = ({ email }: User): string => email.split('@')[0] || email

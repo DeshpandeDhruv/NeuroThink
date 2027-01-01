@@ -17,5 +17,5 @@ export const boardTheme: ChessboardOptions = {
   lightSquareNotationStyle: { color: 'var(--color-board-deep)' },
   darkSquareNotationStyle: { color: 'var(--color-piece-white)' },
   dropSquareStyle: { boxShadow: 'inset 0 0 0 4px var(--color-piece-white)' },
-  boardStyle: { borderRadius: 4, overflow: 'hidden' },
+  boardStyle: { borderRadius: 12, overflow: 'hidden' },
 }

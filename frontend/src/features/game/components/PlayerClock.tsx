@@ -1,3 +1,4 @@
+import { ClockText } from '@/shared/ui/ClockText'
 import { formatClock } from '../domain/clock'
 
 type PlayerClockProps = { playerName: string; remainingMilliseconds: number; isActive: boolean }
@@ -6,7 +7,6 @@ const lowTimeMilliseconds = 20_000
 
 export function PlayerClock({ playerName, remainingMilliseconds, isActive }: PlayerClockProps) {
   const isLowOnTime = remainingMilliseconds < lowTimeMilliseconds
-  const [minutes, seconds] = formatClock(remainingMilliseconds).split(':')
   const clockColor = isActive ? 'text-accent' : isLowOnTime ? 'text-warning' : 'text-ink-muted'
 
   return (
@@ -15,11 +15,9 @@ export function PlayerClock({ playerName, remainingMilliseconds, isActive }: Pla
       <p
         role="timer"
         aria-label={`${playerName} time left`}
-        className={`text-4xl font-semibold tracking-tight tabular-nums lg:text-7xl ${clockColor}`}
+        className={`text-4xl font-semibold tracking-tight lg:text-6xl ${clockColor}`}
       >
-        {minutes}
-        <span className="proportional-nums">:</span>
-        {seconds}
+        <ClockText clockText={formatClock(remainingMilliseconds)} />
       </p>
     </div>
   )

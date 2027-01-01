@@ -22,3 +22,9 @@ npm run dev
 - `src/features/game/gateway/`: the `GameSession` contract and the local placeholder bot
 
 Login is mocked and stays in the browser.
+
+To change:
+
+- Logo: replace `public/logo.png` and `public/favicon.png`
+- Contact details: `src/shared/config/contactDetails.ts`
+- Colours: `src/shared/theme/theme.css`
