@@ -1,7 +1,7 @@
 import { Chess } from 'chess.js'
 
 export const featuredGameNotation =
-  'Nf3 Nf6 c4 b6 d4 e6 g3 Ba6 Qc2 c5 d5 exd5 cxd5 Bb7 Bg2 Nxd5 O-O Nc6 Rd1 Be7 Qf5 Nf6 e4 g6 Qf4 O-O e5 Nh5 Qg4 Re8 Nc3 Qb8 Nd5 Bf8 Bf4 Qc8 h3 Ne7 Ne3 Bc6 Rd6 Ng7 Rf6 Qb7 Bh6 Nd5 Nxd5 Bxd5 Rd1 Ne6 Bxf8 Rxf8 Qh4 Bc6 Qh6 Rae8 Rd6 Bxf3 Bxf3 Qa6 h4 Qa5 Rd1 c4 Rd5 Qe1+ Kg2 c3 bxc3 Qxc3 h5 Re7 Bd1 Qe1 Bb3 Rd8 Rf3 Qe4 Qd2 Qg4 Bd1 Qe4 h6 Nc7 Rd6 Ne6 Bb3 Qxe5 Rd5 Qh8 Qb4 Nc5 Rxc5 bxc5 Qh4 Rde8 Rf6 Rf8 Qf4 a5 g4 d5 Bxd5 Rd7 Bc4 a4 g5 a3 Qf3 Rc7 Qxa3 Qxf6 gxf6 Rfc8 Qd3 Rf8 Qd6 Rfc8 a4'
+  'd4 Nf6 c4 e6 Nf3 b6 g3 Bb7 Bg2 Be7 O-O O-O d5 exd5 Nh4 c6 cxd5 Nxd5 Nf5 Nc7 e4 Bf6 Nd6 Ba6 Re1 Ne8 e5 Nxd6 exf6 Qxf6 Nc3 Nb7 Ne4 Qg6 h4 h6 h5 Qh7 Qg4 Kh8 Bg5 f5 Qf4 Nc5 Be7 Nd3 Qd6 Nxe1 Rxe1 fxe4 Bxe4 Rf5 Bh4 Bc4 g4 Rd5 Bxd5 Bxd5 Re8+ Bg8 Bg3 c5 Qd5 d6 Qxa8 Nd7 Qe4 Nf6 Qxh7+ Kxh7 Re7 Nxg4 Rxa7 Nf6 Bxd6 Be6 Be5 Nd7 Bc3 g6 Bd2 gxh5 a3 Kg6 Bf4 Kf5 Bc7 h4 Ra8 h5 Rh8 Kg6 Rd8 Kf7 f3 Bf5 Bh2 h3 Rh8 Kg6 Re8 Kf7 Re1 Be6 Bc7 b5 Kh2 Kf6 Re3 Ke7 Re4 Kf7 Bd6 Kf6 Kg3 Kf7 Kf2 Bf5 Re1 Kg6 Kg1 c4 Kh2 h4 Be7 Nb6 Bxh4 Na4 Re2 Nc5 Re5 Nb3 Rd5 Be6 Rd6 Kf5 Be1 Ke5 Rb6 Bd7 Kg3 Nc1 Rh6 Kd5 Bc3 Bf5 Rh5 Ke6 Kf2 Nd3+ Kg1 Nf4 Rh6+ Ke7 Kh2 Nd5 Kg3 Be6 Rh5 Ke8 Re5 Kf7 Bd2 Ne7 Bb4 Nd5 Bc3 Ke7 Bd2 Kf6 f4 Ne7 Rxb5 Nf5+ Kh2 Ke7 Ra5 Nh4 Bb4+ Kf7 Rh5 Nf3+ Kg3 Kg6 Rh8 Nd4 Bc3 Nf5+ Kxh3 Bd7 Kh2 Kf7 Rb8 Ke6 Kg1 Bc6 Rb6 Kd5 Kf2 Bd7 Ke1 Ke4 Bd2 Kd5 Rf6 Nd6 Rh6 Nf5 Rh8 Ke4 Rh7 Bc8 Rc7 Ba6 Rc6 Bb5 Rc5 Bd7 Rxc4+ Kd5 Rc7 Kd6 Rc3 Ke6 Rc5 Nd4 Be3 Nf5 Bf2 Nd6 Rc3 Ne4 Rd3'
 
 export type FeaturedPosition = { position: string; moveLabel: string }
 

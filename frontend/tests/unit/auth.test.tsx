@@ -1,5 +1,6 @@
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
+import { MemoryRouter } from 'react-router'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { AuthForm } from '@/features/auth/AuthForm'
 import { AuthProvider } from '@/features/auth/AuthProvider'
@@ -40,9 +41,11 @@ describe('AuthForm', () => {
     const handleSignedIn = vi.fn()
     const user = userEvent.setup()
     render(
-      <AuthProvider authGateway={createMockAuthGateway(localStorage)}>
-        <AuthForm onSignedIn={handleSignedIn} />
-      </AuthProvider>,
+      <MemoryRouter>
+        <AuthProvider authGateway={createMockAuthGateway(localStorage)}>
+          <AuthForm authMode="signUp" onSignedIn={handleSignedIn} />
+        </AuthProvider>
+      </MemoryRouter>,
     )
     await user.type(screen.getByLabelText('Email'), 'player')
     await user.type(screen.getByLabelText('Password'), 'knight-to-f3')

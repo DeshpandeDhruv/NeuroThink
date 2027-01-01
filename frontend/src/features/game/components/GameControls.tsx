@@ -16,14 +16,14 @@ export function GameControls({ drawOfferStatus, onOfferDraw, onResign }: GameCon
   return (
     <div>
       {isConfirmingResignation ? (
-        <div className="flex gap-3">
+        <div className="flex flex-wrap gap-3">
           <Button onClick={onResign}>Yes, resign</Button>
           <Button variant="secondary" onClick={() => setIsConfirmingResignation(false)}>
             Keep playing
           </Button>
         </div>
       ) : (
-        <div className="flex gap-3">
+        <div className="flex flex-wrap gap-3">
           <Button variant="secondary" disabled={drawOfferStatus !== 'available'} onClick={onOfferDraw}>
             Offer draw
           </Button>
@@ -32,7 +32,7 @@ export function GameControls({ drawOfferStatus, onOfferDraw, onResign }: GameCon
           </Button>
         </div>
       )}
-      <p role="status" className="mt-3 min-h-10 text-sm text-ink-muted">
+      <p role="status" className="mt-3 lg:min-h-15 text-sm text-ink-muted">
         {drawOfferText[drawOfferStatus]}
       </p>
     </div>

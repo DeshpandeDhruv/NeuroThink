@@ -7,7 +7,8 @@ async function signUpAndOpenGame(page: Page, timeLabel: string) {
   await page.getByLabel('Email').fill('player@example.com')
   await page.getByLabel('Password').fill('knight-to-f3')
   await page.getByRole('button', { name: 'Sign up and play' }).click()
-  await page.getByRole('button', { name: timeLabel, exact: true }).click()
+  await page.getByText(timeLabel, { exact: true }).click()
+  await page.getByRole('button', { name: 'Start game' }).click()
   await expect(page.getByTestId('game-board')).toBeVisible()
 }
 
@@ -32,6 +33,14 @@ test('plays moves by click and drag, then resigns and rematches', async ({ page 
   await expect(page.getByText(/^Bot played/)).toBeAttached()
   await page.screenshot({ path: testInfo.outputPath('game.png') })
 
+  const moveHistory = page.getByRole('region', { name: 'Moves played' })
+  await expect(moveHistory.getByText('e4', { exact: true })).toBeVisible()
+  await expect(moveHistory.getByText('Nf3', { exact: true })).toBeVisible()
+  await page.getByRole('button', { name: 'Hide' }).click()
+  await expect(moveHistory).toBeHidden()
+  await page.getByRole('button', { name: 'Show' }).click()
+  await expect(moveHistory).toBeVisible()
+
   await page.getByRole('button', { name: 'Offer draw' }).click()
   await expect(page.getByText(/declined the draw/)).toBeVisible()
   await page.getByRole('button', { name: 'Resign' }).click()
@@ -51,4 +60,15 @@ test('fits the lobby and game without sideways scrolling', async ({ page }, test
   await page.goto('/play')
   expect(await hasSidewaysScroll()).toBe(false)
   await page.screenshot({ path: testInfo.outputPath('lobby.png'), fullPage: true })
+})
+
+test('logs out and back in from the header', async ({ page }) => {
+  await signUpAndOpenGame(page, '5 min')
+  await page.getByRole('button', { name: 'Log out' }).click()
+  await page.getByRole('banner').getByRole('link', { name: 'Log in' }).click()
+  await expect(page.getByLabel('Email')).toBeFocused()
+  await page.getByLabel('Email').fill('player@example.com')
+  await page.getByLabel('Password').fill('knight-to-f3')
+  await page.getByRole('button', { name: 'Log in and play' }).click()
+  await expect(page).toHaveURL('/play')
 })

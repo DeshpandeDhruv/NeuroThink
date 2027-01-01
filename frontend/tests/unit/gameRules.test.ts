@@ -62,6 +62,6 @@ describe('featured game', () => {
     const featuredPositions = listFeaturedPositions()
     expect(featuredPositions).toHaveLength(featuredGameNotation.split(' ').length + 1)
     expect(new Chess(featuredPositions.at(-1)?.position).turn()).toBe('b')
-    expect(featuredPositions.at(-1)?.moveLabel).toBe('60. a4')
+    expect(featuredPositions.at(-1)?.moveLabel).toBe('117. Rd3')
   })
 })

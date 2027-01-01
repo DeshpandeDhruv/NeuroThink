@@ -1,28 +1,32 @@
 import { useState, type FormEvent } from 'react'
+import { Link } from 'react-router'
 import { Button } from '@/shared/ui/Button'
+import { AuthField } from './AuthField'
 import { useAuth } from './authContext'
+import { logInPath, signUpPath, type AuthMode } from './authMode'
 
-type AuthMode = 'signUp' | 'logIn'
-
-const authModeText = {
-  signUp: { submit: 'Sign up and play', switchPrompt: 'Already have an account?', switchAction: 'Log in' },
-  logIn: { submit: 'Log in and play', switchPrompt: 'New here?', switchAction: 'Sign up' },
+const authModeContent = {
+  signUp: {
+    submitLabel: 'Sign up and play',
+    switchPrompt: 'Been here before?',
+    switchLabel: 'Log in',
+    switchPath: logInPath,
+    passwordAutoComplete: 'new-password',
+  },
+  logIn: {
+    submitLabel: 'Log in and play',
+    switchPrompt: 'First time here?',
+    switchLabel: 'Sign up',
+    switchPath: signUpPath,
+    passwordAutoComplete: 'current-password',
+  },
 } as const
 
-const inputClassName =
-  'mt-1.5 block h-12 w-full rounded-md border border-line bg-surface px-3.5 text-base text-ink'
-
-export function AuthForm({ onSignedIn }: { onSignedIn: () => void }) {
+export function AuthForm({ authMode, onSignedIn }: { authMode: AuthMode; onSignedIn: () => void }) {
   const { signUp, logIn } = useAuth()
-  const [authMode, setAuthMode] = useState<AuthMode>('signUp')
   const [errorMessage, setErrorMessage] = useState<string | null>(null)
   const [isSubmitting, setIsSubmitting] = useState(false)
-  const modeText = authModeText[authMode]
-
-  const switchAuthMode = () => {
-    setAuthMode(authMode === 'signUp' ? 'logIn' : 'signUp')
-    setErrorMessage(null)
-  }
+  const { submitLabel, switchPrompt, switchLabel, switchPath, passwordAutoComplete } = authModeContent[authMode]
 
   const submitCredentials = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
@@ -42,36 +46,25 @@ export function AuthForm({ onSignedIn }: { onSignedIn: () => void }) {
   }
 
   return (
-    <div>
-      <form onSubmit={submitCredentials} noValidate className="space-y-4">
-        <label className="block text-sm font-medium">
-          Email
-          <input name="email" type="email" autoComplete="email" className={inputClassName} />
-        </label>
-        <label className="block text-sm font-medium">
-          Password
-          <input
-            name="password"
-            type="password"
-            autoComplete={authMode === 'signUp' ? 'new-password' : 'current-password'}
-            className={inputClassName}
-          />
-        </label>
-        {errorMessage && (
-          <p role="alert" className="text-sm text-warning">
-            {errorMessage}
-          </p>
-        )}
-        <Button type="submit" disabled={isSubmitting} className="h-12 w-full text-base">
-          {modeText.submit}
+    <form onSubmit={submitCredentials} noValidate className="max-w-md space-y-3">
+      <AuthField label="Email" name="email" type="email" autoComplete="email" autoFocus={authMode === 'logIn'} />
+      <AuthField label="Password" name="password" type="password" autoComplete={passwordAutoComplete} />
+      {errorMessage && (
+        <p role="alert" className="px-1 text-sm text-warning">
+          {errorMessage}
+        </p>
+      )}
+      <div className="flex flex-wrap items-center gap-x-5 gap-y-3 pt-2">
+        <Button type="submit" disabled={isSubmitting}>
+          {submitLabel}
         </Button>
-      </form>
-      <p className="mt-3 text-sm text-ink-muted">
-        {modeText.switchPrompt}{' '}
-        <button type="button" onClick={switchAuthMode} className="min-h-11 px-1 font-semibold text-ink underline underline-offset-4">
-          {modeText.switchAction}
-        </button>
-      </p>
-    </div>
+        <p className="text-sm text-ink-muted">
+          {switchPrompt}{' '}
+          <Link to={switchPath} className="inline-flex min-h-11 items-center font-semibold text-ink underline underline-offset-4">
+            {switchLabel}
+          </Link>
+        </p>
+      </div>
+    </form>
   )
 }

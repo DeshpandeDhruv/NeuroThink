@@ -1,90 +1,84 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router'
-import { useAuth } from '@/features/auth/authContext'
-import type { PlayerColor } from '@/features/game/domain/gameTypes'
-import { timeControls } from '@/features/game/domain/timeControls'
+import { AccountControls } from '@/features/auth/AccountControls'
+import { defaultTimeControl, timeControlGroups } from '@/features/game/domain/timeControls'
+import { Button } from '@/shared/ui/Button'
+import { SiteFooter } from '@/shared/ui/SiteFooter'
 import { SiteHeader } from '@/shared/ui/SiteHeader'
-
-type ColorPreference = PlayerColor | 'random'
-
-const colorPreferences: { value: ColorPreference; label: string }[] = [
-  { value: 'white', label: 'White' },
-  { value: 'random', label: 'Random' },
-  { value: 'black', label: 'Black' },
-]
-
-const resolveColorPreference = (colorPreference: ColorPreference): PlayerColor =>
-  colorPreference === 'random' ? (Math.random() < 0.5 ? 'white' : 'black') : colorPreference
-
-const getTimeSquareClassName = (squareIndex: number): string => {
-  const isLightInTwoColumns = squareIndex % 4 === 0 || squareIndex % 4 === 3
-  const isLightInThreeColumns = squareIndex % 2 === 0
-  const phoneClassName = isLightInTwoColumns ? 'bg-board-light text-piece-black' : 'bg-board-deep text-piece-white'
-  const desktopClassName = isLightInThreeColumns
-    ? 'sm:bg-board-light sm:text-piece-black'
-    : 'sm:bg-board-deep sm:text-piece-white'
-  return `${phoneClassName} ${desktopClassName}`
-}
+import { ChoiceButton } from './ChoiceButton'
+import { ClockPreview } from './ClockPreview'
+import { colorPreferences, resolveColorPreference, type ColorPreference } from './colorPreference'
 
 export default function LobbyPage() {
-  const { currentUser, logOut } = useAuth()
   const navigate = useNavigate()
+  const [timeControl, setTimeControl] = useState(defaultTimeControl)
   const [colorPreference, setColorPreference] = useState<ColorPreference>('white')
+  const incrementSeconds = timeControl.incrementMilliseconds / 1_000
 
-  const startGame = (timeControlId: string) => {
+  const startGame = () => {
     const searchParameters = new URLSearchParams({
-      time: timeControlId,
+      time: timeControl.id,
       color: resolveColorPreference(colorPreference),
     })
     void navigate(`/game?${searchParameters}`)
   }
 
   return (
-    <>
+    <div className="flex min-h-dvh flex-col">
       <SiteHeader>
-        <span className="truncate text-ink-muted">{currentUser?.email}</span>
-        <button type="button" onClick={() => void logOut()} className="min-h-11 shrink-0 font-semibold">
-          Log out
-        </button>
+        <AccountControls />
       </SiteHeader>
-      <main className="mx-auto max-w-3xl px-4 pt-8 pb-16 sm:px-6 sm:pt-16">
-        <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">How long a game?</h1>
-        <p className="mt-3 text-ink-muted">Pick a time and the game starts. White’s first move starts the clock.</p>
-        <fieldset className="mt-8">
-          <legend className="text-sm font-medium">Play as</legend>
-          <div className="mt-2 flex w-fit rounded-md border border-line p-1">
-            {colorPreferences.map(({ value, label }) => (
-              <label
-                key={value}
-                className="flex min-h-11 cursor-pointer items-center rounded px-5 font-medium text-ink-muted has-checked:bg-ink has-checked:text-canvas has-focus-visible:outline-2 has-focus-visible:outline-accent"
-              >
-                <input
-                  type="radio"
-                  name="colorPreference"
-                  value={value}
-                  checked={colorPreference === value}
-                  onChange={() => setColorPreference(value)}
-                  className="sr-only"
-                />
-                {label}
-              </label>
-            ))}
-          </div>
-        </fieldset>
-        <ul className="mt-8 grid grid-cols-2 overflow-hidden rounded sm:grid-cols-3">
-          {timeControls.map((timeControl, squareIndex) => (
-            <li key={timeControl.id} className={getTimeSquareClassName(squareIndex)}>
-              <button
-                type="button"
-                onClick={() => startGame(timeControl.id)}
-                className="h-32 w-full text-3xl font-bold tracking-tight -outline-offset-4 transition-colors hover:bg-accent hover:text-accent-ink sm:h-40 sm:text-4xl"
-              >
-                {timeControl.label}
-              </button>
-            </li>
+      <main className="mx-auto w-full max-w-5xl flex-1 px-4 pt-8 pb-16 sm:px-6 sm:pt-12">
+        <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">Set the clock</h1>
+        <div className="mt-6">
+          <ClockPreview timeControl={timeControl} colorPreference={colorPreference} />
+        </div>
+        <p className="mt-3 text-ink-muted">
+          {incrementSeconds > 0
+            ? `Each move adds ${incrementSeconds} ${incrementSeconds === 1 ? 'second' : 'seconds'} to your clock.`
+            : 'No time is added after a move.'}
+        </p>
+        <div className="mt-8 grid gap-6 sm:grid-cols-3">
+          {timeControlGroups.map((group) => (
+            <fieldset key={group.name}>
+              <legend className="mb-2 font-medium">{group.name}</legend>
+              <div className="flex gap-2">
+                {group.timeControls.map((groupTimeControl) => (
+                  <ChoiceButton
+                    key={groupTimeControl.id}
+                    groupName="timeControl"
+                    value={groupTimeControl.id}
+                    label={groupTimeControl.label}
+                    isSelected={groupTimeControl.id === timeControl.id}
+                    onSelect={() => setTimeControl(groupTimeControl)}
+                  />
+                ))}
+              </div>
+            </fieldset>
           ))}
-        </ul>
+        </div>
+        <div className="mt-8 grid items-end gap-6 sm:grid-cols-3">
+          <fieldset className="sm:col-span-2">
+            <legend className="mb-2 font-medium">Your pieces</legend>
+            <div className="flex gap-2">
+              {colorPreferences.map(({ value, label }) => (
+                <ChoiceButton
+                  key={value}
+                  groupName="colorPreference"
+                  value={value}
+                  label={label}
+                  isSelected={value === colorPreference}
+                  onSelect={() => setColorPreference(value)}
+                />
+              ))}
+            </div>
+          </fieldset>
+          <Button onClick={startGame} className="h-14 text-lg">
+            Start game
+          </Button>
+        </div>
       </main>
-    </>
+      <SiteFooter />
+    </div>
   )
 }
